@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worship Gathering - Connection Card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 1s ease-out; }
+    .logo-hover { transition: transform 0.3s ease; }
+    .logo-hover:hover { transform: scale(1.05) rotate(2deg); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 via-white to-yellow-50 min-h-screen py-12 px-4">
+
+    <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-green-200">
+        <div class="bg-gradient-to-r from-green-600 to-yellow-500 p-8 flex items-center space-x-6 fade-in">
+            <img src="images/logo.jpg" alt="Worship Gathering Logo" class="w-20 h-20 object-contain rounded-lg shadow-md flex-shrink-0 logo-hover">
+            <div class="flex-1">
+                <h2 class="text-3xl font-bold text-white tracking-tight">We're glad you're here!</h2>
+                <p class="text-green-100 mt-2 text-lg">Help us get to know you better.</p>
+            </div>
+        </div>
+
+        <form action="/api/submit" method="POST" class="p-8 space-y-6">
+            
+            <div class="space-y-4">
+                <h3 class="text-sm font-bold text-green-600 uppercase tracking-wider">Personal Details</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">Surname</label>
+                        <input type="text" name="surname" required class="mt-1 block w-full rounded-xl border-gray-200 bg-gray-50 shadow-sm focus:border-green-500 focus:ring-green-500 p-3 outline-none border transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">First Name</label>
+                        <input type="text" name="firstname" required class="mt-1 block w-full rounded-xl border-gray-200 bg-gray-50 shadow-sm focus:border-green-500 focus:ring-green-500 p-3 outline-none border transition-all">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">Phone Number</label>
+                        <input type="tel" name="phonenumber" required class="mt-1 block w-full rounded-xl border-gray-200 bg-gray-50 shadow-sm focus:border-green-500 focus:ring-green-500 p-3 outline-none border transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">Email Address</label>
+                        <input type="email" name="email" required class="mt-1 block w-full rounded-xl border-gray-200 bg-gray-50 shadow-sm focus:border-green-500 focus:ring-green-500 p-3 outline-none border transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Home Address</label>
+                    <input type="text" name="address" required class="mt-1 block w-full rounded-xl border-gray-200 bg-gray-50 shadow-sm focus:border-green-500 focus:ring-green-500 p-3 outline-none border transition-all">
+                </div>
+            </div>
+
+            <hr class="border-gray-100">
+
+            <div class="space-y-4">
+                <h3 class="text-sm font-bold text-green-600 uppercase tracking-wider">Birthday</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <select name="birthMonth" class="mt-1 block w-full rounded-xl border-gray-200 bg-gray-50 p-3 outline-none border">
+                        <option>January</option><option>February</option><option>March</option>
+                        </select>
+                    <input type="number" name="birthDay" placeholder="Day" min="1" max="31" class="mt-1 block w-full rounded-xl border-gray-200 bg-gray-50 p-3 outline-none border">
+                </div>
+            </div>
+
+            <hr class="border-gray-100">
+
+            <div class="space-y-4">
+                <h3 class="text-sm font-bold text-green-600 uppercase tracking-wider">Your Experience</h3>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">How was your experience today?</label>
+                    <textarea name="experience" rows="3" placeholder="Tell us what you enjoyed or how we can improve..." class="block w-full rounded-xl border-gray-200 bg-gray-50 p-3 outline-none border focus:border-green-500 transition-all"></textarea>
+                </div>
+
+                <div class="flex items-center space-x-3 p-4 bg-green-50 rounded-xl border border-green-100">
+                    <input type="checkbox" name="willComeAgain" value="Yes" class="w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500">
+                    <label class="text-sm font-medium text-green-900">I would love to come again!</label>
+                </div>
+            </div>
+
+            <hr class="border-gray-100">
+
+            <div class="space-y-4">
+                <h3 class="text-sm font-bold text-green-600 uppercase tracking-wider">Join Our Workforce</h3>
+                <p class="text-sm text-gray-600">Select the areas you'd like to serve in:</p>
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <input type="radio" name="department" value="Ushering" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500">
+                        <label class="text-sm font-medium text-gray-700">1. Ushering</label>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <input type="radio" name="department" value="Media" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500">
+                        <label class="text-sm font-medium text-gray-700">2. Media</label>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <input type="radio" name="department" value="Protocol" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500">
+                        <label class="text-sm font-medium text-gray-700">3. Protocol</label>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <input type="radio" name="department" value="Music" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500">
+                        <label class="text-sm font-medium text-gray-700">4. Music</label>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <input type="radio" name="department" value="Follow up & Evangelism" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500">
+                        <label class="text-sm font-medium text-gray-700">5. Follow up & Evangelism</label>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <input type="radio" name="department" value="Welfare" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500">
+                        <label class="text-sm font-medium text-gray-700">6. Welfare</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-green-600 to-yellow-600 text-white py-4 rounded-xl font-bold text-lg hover:from-green-700 hover:to-yellow-700 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200">
+                Submit
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>
